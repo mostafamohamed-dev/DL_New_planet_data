@@ -9,7 +9,8 @@ import { useI18n } from "../hooks/useI18n";
 import { detectImage } from "../utils/api";
 
 function formatDiseaseName(name) {
-  return name.replace(/_/g, " ").replace(/___/g, " - ");
+  if (!name) return "";
+  return name.replace(/___/g, " - ").replace(/_/g, " ");
 }
 
 export default function DetectionWorkspacePage() {
@@ -46,7 +47,11 @@ export default function DetectionWorkspacePage() {
       const res = await detectImage(file);
       setResult(res);
       setProgress(100);
-      setStatusText(formatDiseaseName(res.top_class));
+      setStatusText(
+        res.is_valid_plant && res.top_class
+          ? formatDiseaseName(res.top_class)
+          : "Invalid image"
+      );
     } catch (err) {
       setError(err.message || "Prediction failed");
       setProgress(0);
@@ -82,24 +87,64 @@ export default function DetectionWorkspacePage() {
                 {error && (
                   <p className="text-center text-sm font-semibold text-red-700">{error}</p>
                 )}
-                {result && result.top_confidence >= 30 && (
-                  <div className="rounded-2xl bg-[#eaf3e7] px-4 py-3 text-center">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#235f34]">Detected Disease</p>
-                    <p className="mt-1 text-lg font-bold text-[#235f34]">{statusText}</p>
+                {result && result.is_valid_plant && result.predictions?.length > 0 && (
+                  <div className="space-y-3">
+                    <div className="text-center">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#235f34]">
+                        Top 3 Possible Diseases
+                      </p>
+                      <p className="mt-0.5 text-xs text-on-surface-variant">
+                        These are the most likely possibilities. Select any option below to ask the assistant.
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      {result.predictions.slice(0, 3).map((item, idx) => (
+                        <div
+                          key={item.class_name}
+                          className="rounded-2xl border border-[#235f34]/15 bg-[#eaf3e7]/70 p-4 space-y-3"
+                        >
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#235f34] text-xs font-bold text-white">
+                                {idx + 1}
+                              </span>
+                              <p className="truncate text-sm font-bold text-[#235f34]">
+                                {formatDiseaseName(item.class_name)}
+                              </p>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#235f34]">
+                              {item.confidence.toFixed(1)}%
+                            </span>
+                          </div>
+
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-white/80">
+                            <div
+                              className="h-full rounded-full bg-[#235f34] transition-all duration-500"
+                              style={{ width: `${Math.min(100, Math.max(0, item.confidence))}%` }}
+                            />
+                          </div>
+
+                          <button
+                            onClick={() =>
+                              navigate("/assistant", { state: { disease: item.class_name } })
+                            }
+                            className="w-full rounded-xl bg-primary py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-primary/90"
+                          >
+                            Ask Assistant
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
-                {result && result.top_confidence >= 30 && (
-                  <button
-                    onClick={() => navigate("/assistant", { state: { disease: result.top_class } })}
-                    className="w-full rounded-xl bg-primary py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-primary/90"
-                  >
-                    Ask Assistant
-                  </button>
-                )}
-                {result && result.top_confidence < 30 && (
-                  <p className="text-center text-sm font-semibold text-red-700">
-                    This photo is not related to the detected disease or not clear enough please upload another clearer, well-lit photo
-                  </p>
+                {result && (!result.is_valid_plant || !result.predictions?.length) && (
+                  <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-center">
+                    <p className="text-sm font-semibold text-red-700">
+                      {result.message ||
+                        "This image does not appear to be a clear plant leaf. Please upload a sharp, well-lit photo of a plant leaf."}
+                    </p>
+                  </div>
                 )}
                 {preview && !scanning && !result && !error && (
                   <button
