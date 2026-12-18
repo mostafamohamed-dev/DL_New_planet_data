@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-18T15:43:23.684750",
+  "experiment": "Experiment 3 \u2014 Strong Field Augmentation + PlantDoc Fine-Tuning",
+  "model_checkpoint": "src/services/cv/models/final_selected_model.pth",
+  "kaggle_exp3": {
+    "kaggle_top1": 0.9338074917022285,
+    "kaggle_macro_f1": 0.9329635931857837,
+    "plantdoc_full_top1": 0.6398305084745762,
+    "plantdoc_full_top3": 0.8516949152542372,
+    "plantdoc_full_macro_f1": 0.6157730669118618,
+    "plantdoc_crop_top1": 0.6393805309734514,
+    "plantdoc_crop_top3": 0.8761061946902655,
+    "plantdoc_crop_macro_f1": 0.6074223956809189
+  },
+  "dataset_audit": {
+    "raw_csv_rows": 452,
+    "raw_unique_filenames": 236,
+    "missing_files": [
+      "1421_0.jpeg?itok=FMtmgePj.jpg",
+      "IMG_1629.JPG?1507122477.jpg",
+      "grape-leaf-picture-id119212425?k=6&m=119212425&s=612x612&w=0&h=8RZBWGcvXe4tAwhhvYZVFzWyRyiN5iTxKfWBpPT1FcU=.jpg",
+      "latest?cb=20100621160325.jpg",
+      "show_picture.asp?id=aaaaaaaaaaogcqq&w2=420&h2=378&clip=center,420,378&meta=0.jpg"
+    ],
+    "unmapped_classes": [],
+    "corrupt_images": [],
+    "degenerate_boxes": 0,
+    "valid_bbox_rows": 447,
+    "valid_unique_images": 231
+  },
+  "clip_gatekeeper_audit": {
+    "total": 231,
+    "accepted": 231,
+    "rejected": 0,
+    "acceptance_rate": 100.0,
+    "mean_plant_prob": 99.85
+  },
+  "best_mode": "bbox_cropped",
+  "modes": {
+    "full_image": {
+      "n_samples": 231,
+      "top1_accuracy": 0.6363636363636364,
+      "top3_accuracy": 0.8484848484848485,
+      "macro_precision": 0.6368585239500272,
+      "macro_recall": 0.6171343060231949,
+      "macro_f1": 0.6057089951811234,
+      "weighted_precision": 0.6481241376963301,
+      "weighted_recall": 0.6363636363636364,
+      "weighted_f1": 0.6195567300286008,
+      "restricted_27_accuracy": 0.6363636363636364,
+      "restricted_27_macro_f1": 0.6028283367449094
+    },
+    "bbox_cropped": {
+      "n_samples": 447,
+      "top1_accuracy": 0.6375838926174496,
+      "top3_accuracy": 0.8747203579418344,
+      "macro_precision": 0.616340267978749,
+      "macro_recall": 0.6161984830328484,
+      "macro_f1": 0.5958811806052945,
+      "weighted_precision": 0.6426962045104164,
+      "weighted_recall": 0.6375838926174496,
+      "weighted_f1": 0.6184887732619186,
+      "restricted_27_accuracy": 0.639821029082774,
+      "restricted_27_macro_f1": 0.5967943844170491
+    },
+    "enhanced_tta": {
+      "n_samples": 447,
+      "top1_accuracy": 0.610738255033557,
+      "top3_accuracy": 0.8568232662192393,
+      "macro_precision": 0.5901194720381382,
+      "macro_recall": 0.6046256659990751,
+      "macro_f1": 0.5734894438370882,
+      "weighted_precision": 0.6186270009752682,
+      "weighted_recall": 0.610738255033557,
+      "weighted_f1": 0.5888028417195326,
+      "restricted_27_accuracy": 0.610738255033557,
+      "restricted_27_macro_f1": 0.5730189188656559
+    }
+  },
+  "exp1_reference": {
+    "full_image": {
+      "n_samples": 231,
+      "top1_accuracy": 0.23809523809523808,
+      "top3_accuracy": 0.42857142857142855,
+      "macro_precision": 0.2603499278499278,
+      "macro_recall": 0.24082090748757412,
+      "macro_f1": 0.20821971839213219,
+      "weighted_precision": 0.2662981859410431,
+      "weighted_recall": 0.23809523809523808,
+      "weighted_f1": 0.21154721253243422,
+      "restricted_27_accuracy": 0.2554112554112554,
+      "restricted_27_macro_f1": 0.2185145253430737
+    },
+    "bbox_cropped": {
+      "n_samples": 447,
+      "top1_accuracy": 0.2348993288590604,
+      "top3_accuracy": 0.4272930648769575,
+      "macro_precision": 0.25213931443568033,
+      "macro_recall": 0.24401080897468927,
+      "macro_f1": 0.19790171708005366,
+      "weighted_precision": 0.27272738513750017,
+      "weighted_recall": 0.2348993288590604,
+      "weighted_f1": 0.2065522939698357,
+      "restricted_27_accuracy": 0.25279642058165547,
+      "restricted_27_macro_f1": 0.20021410216886706
+    },
+    "enhanced_tta": {
+      "n_samples": 447,
+      "top1_accuracy": 0.21476510067114093,
+      "top3_accuracy": 0.348993288590604,
+      "macro_precision": 0.2760301964320054,
+      "macro_recall": 0.25411421924149824,
+      "macro_f1": 0.1970948548941711,
+      "weighted_precision": 0.3142226826549391,
+      "weighted_recall": 0.21476510067114093,
+      "weighted_f1": 0.19057943688134307,
+      "restricted_27_accuracy": 0.24384787472035793,
+      "restricted_27_macro_f1": 0.2049732058408733
+    }
+  },
+  "top_confusions": [
+    {
+      "true_class": "Potato___Early_blight",
+      "pred_class": "Potato___Late_blight",
+      "count": 10
+    },
+    {
+      "true_class": "Tomato___Tomato_mosaic_virus",
+      "pred_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 10
+    },
+    {
+      "true_class": "Cherry_(including_sour)___healthy",
+      "pred_class": "Peach___healthy",
+      "count": 7
+    },
+    {
+      "true_class": "Tomato___healthy",
+      "pred_class": "Pepper,_bell___healthy",
+      "count": 7
+    },
+    {
+      "true_class": "Tomato___Bacterial_spot",
+      "pred_class": "Tomato___Septoria_leaf_spot",
+      "count": 7
+    },
+    {
+      "true_class": "Tomato___Tomato_mosaic_virus",
+      "pred_class": "Tomato___Leaf_Mold",
+      "count": 6
+    },
+    {
+      "true_class": "Tomato___Septoria_leaf_spot",
+      "pred_class": "Tomato___Early_blight",
+      "count": 4
+    },
+    {
+      "true_class": "Soybean___healthy",
+      "pred_class": "Raspberry___healthy",
+      "count": 4
+    },
+    {
+      "true_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "pred_class": "Tomato___healthy",
+      "count": 4
+    },
+    {
+      "true_class": "Tomato___Tomato_mosaic_virus",
+      "pred_class": "Pepper,_bell___healthy",
+      "count": 4
+    },
+    {
+      "true_class": "Tomato___Leaf_Mold",
+      "pred_class": "Tomato___Tomato_mosaic_virus",
+      "count": 4
+    },
+    {
+      "true_class": "Soybean___healthy",
+      "pred_class": "Blueberry___healthy",
+      "count": 3
+    },
+    {
+      "true_class": "Tomato___Leaf_Mold",
+      "pred_class": "Potato___Early_blight",
+      "count": 3
+    },
+    {
+      "true_class": "Tomato___Tomato_mosaic_virus",
+      "pred_class": "Strawberry___healthy",
+      "count": 3
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "pred_class": "Tomato___Septoria_leaf_spot",
+      "count": 3
+    }
+  ]
+}
